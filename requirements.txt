@@ -1,0 +1,14 @@
+langchain
+langchain-openai
+langchain-community
+tavily-python
+python-dotenv
+requests
+langchainhub
+openai
+pinecone-client
+tiktoken
+pypdf
+beautifulsoup4
+lxml
+readthedocs-scraper
