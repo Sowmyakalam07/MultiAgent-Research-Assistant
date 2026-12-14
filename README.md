@@ -1,130 +1,104 @@
-# 🤖 AI Research & Weather Agent
+# Research Agent
 
-An AI-powered research and weather assistant built using **Streamlit, LangChain, and Google Gemini**. The application uses an AI agent to search the web for information and retrieve real-time weather details for any city.
+ResearcherAgent is a Streamlit application that uses a multi-agent LangChain pipeline to search the web, scrape a relevant article, write a research report, and provide constructive feedback on the report.
 
-## 🌐 Live Demo
+## Features
 
-**Try the application here:**  
-https://ai-research-weather-agent-zfpo.onrender.com/
+- Search Agent: searches recent web sources using Tavily.
+- Reader Agent: selects a relevant URL and extracts readable content.
+- Writer Chain: creates a structured research report.
+- Critic Chain: evaluates the report and suggests improvements.
+- Streamlit interface: displays pipeline progress and report results.
+- Markdown download: allows the final report to be downloaded.
 
-## ✨ Features
-
-- **AI-Powered Responses:** Uses Google Gemini 2.5 Flash to understand and answer user questions.
-- **Web Search:** Integrates Tavily Search to retrieve relevant information from the internet.
-- **Real-Time Weather:** Uses the Weatherstack API to fetch current weather information for a given city.
-- **LangChain ReAct Agent:** Uses the Reasoning and Acting (ReAct) framework to decide which tools to execute based on the user's question.
-- **Multiple Tool Integration:** Combines web search and weather tools in a single AI agent.
-- **Interactive UI:** Provides a simple and user-friendly interface built with Streamlit.
-- **Error Handling:** Handles API errors and invalid user inputs.
-
-## 🛠️ Technologies Used
-
-- Python
-- Streamlit
-- LangChain
-- Google Gemini 2.5 Flash
-- Tavily Search API
-- Weatherstack API
-- Python-dotenv
-- Requests
-
-## ⚙️ How It Works
-
-1. The user enters a question in the Streamlit application.
-2. The LangChain ReAct agent processes the question.
-3. The Gemini model determines which tool is required.
-4. If web information is needed, the agent uses Tavily Search.
-5. If weather information is needed, the agent calls the custom Weatherstack API tool.
-6. The agent combines the tool results and generates a final response.
-7. The answer is displayed in the Streamlit interface.
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-ai-research-weather-agent/
-│
-├── app.py
-├── requirements.txt
-├── .env
-├── .gitignore
-└── README.md
+app.py                  # Streamlit user interface
+src/
+  agents/agents.py      # Model and LangChain agents
+  tools/tools.py        # Web search and scraping tools
+  pipelines/pipeline.py # Research pipeline
+requirements.txt        # Python dependencies
 ```
 
-## 🔑 Environment Variables
+## Requirements
 
-Create a `.env` file in the project directory and add your API keys:
+- Python 3.10 or later
+- Google Gemini API key
+- Tavily API key
+
+## Installation
+
+Create and activate a virtual environment:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Environment Configuration
+
+Create a `.env` file in the project root:
 
 ```env
 GOOGLE_API_KEY=your_google_api_key
 TAVILY_API_KEY=your_tavily_api_key
-WEATHERSTACK_API_KEY=your_weatherstack_api_key
 ```
 
-**Note:** Never upload your `.env` file or expose your API keys on GitHub.
+Update `src/agents/agents.py` to read the Google key using the correct variable name:
 
-## 🚀 Installation and Setup
+```python
+import os
 
-**1. Clone the repository**
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 ```
 
-**2. Navigate to the project directory**
+The `os` module is required here because `os.getenv()` reads the API key from the operating system environment after `python-dotenv` loads `.env`:
 
-```bash
-cd ai-research-weather-agent
+```python
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 ```
 
-**3. Create a virtual environment**
+The key name must match both sides. Do not use `OPENAI_API_KEY` unless the variable is actually named `OPENAI_API_KEY` in `.env`.
 
-```bash
-python -m venv venv
+Alternatively, if no explicit key retrieval is needed, `ChatGoogleGenerativeAI` can read `GOOGLE_API_KEY` directly from the environment:
+
+```python
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0,
+)
 ```
 
-**4. Activate the virtual environment**
+In that case, `import os` can be removed from `src/agents/agents.py`.
 
-Windows:
+## Run the Application
 
-```bash
-venv\Scripts\activate
-```
-
-**5. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**6. Run the Streamlit application**
-
-```bash
+```powershell
 streamlit run app.py
 ```
 
-The application will open in your browser.
+Enter a research topic and select **Run Research Pipeline**.
 
-## 💡 Example Queries
+## Example Topics
 
-Try asking the agent:
+- Future of LLMs in the technology industry
+- Latest AI agents in 2026
+- Roadmap for AGI development in the next five years
 
-- Find the capital of India and its current weather.
-- Search for the latest developments in Artificial Intelligence.
-- Find information about Python and check the weather in Hyderabad.
-- What are the latest trends in Machine Learning?
+## Security
 
-## ☁️ Deployment
-
-The application is deployed using **Render**.
-
-Live application: https://ai-research-weather-agent-zfpo.onrender.com/
-
-## 👩‍💻 Project Overview
-
-This project demonstrates the integration of Large Language Models (LLMs), AI agents, external APIs, and web search tools to build an intelligent assistant capable of handling multiple tasks.
-
-It explores how LangChain agents can dynamically select and use external tools to answer user queries.
-
----
-
-⭐ If you find this project interesting, feel free to explore the live application!
+- Never commit `.env` files or API keys to Git.
+- Add `.env` to `.gitignore`.
+- Rotate an API key immediately if it is accidentally exposed.

@@ -1,14 +1,20 @@
-streamlit
+# Core LangChain ecosystem
 langchain
 langchain-core
-langchain-classic
 langchain-openai
-langchain-community
-langchain-google-genai
-langchain-tavily
-tavily-python
-python-dotenv
+
+# Streamlit UI
+streamlit
+
+
+# Web Scraping
+beautifulsoup4
+readability-lxml
+trafilatura
 requests
-certifi
-openai
-langchainhub
+
+# Environment Variables
+python-dotenv
+
+# Logging
+rich
