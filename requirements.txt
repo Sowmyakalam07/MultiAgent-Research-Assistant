@@ -6,4 +6,5 @@ tavily-python
 python-dotenv
 requests
 langchainhub
+langchain-google-genai
 openai
