@@ -1,10 +1,14 @@
 streamlit
 langchain
+langchain-core
+langchain-classic
 langchain-openai
 langchain-community
+langchain-google-genai
+langchain-tavily
 tavily-python
 python-dotenv
 requests
-langchainhub
-langchain-google-genai
+certifi
 openai
+langchainhub
